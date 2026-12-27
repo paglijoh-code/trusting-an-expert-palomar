@@ -24,20 +24,7 @@
     "TrustingExpert.theorem_upper",
     "TrustingExpert.upper_of_trust",
     "TrustingExpert.lambertW_eq",
-    "TrustingExpert.worst_loss_bounds",
-    "TrustingExpert.value_chain",
-    "TrustingExpert.strict_value_trust",
-    "TrustingExpert.introspective_variant",
-    "TrustingExpert.proposition_hinge",
-    "TrustingExpert.proper_iff_slopes",
-    "TrustingExpert.proposition_acc",
-    "TrustingExpert.theorem_half_cells",
-    "TrustingExpert.calibrated_value",
-    "TrustingExpert.calibrated_sources",
-    "TrustingExpert.example_left",
-    "TrustingExpert.certain_expert",
-    "TrustingExpert.flow_process",
-    "TrustingExpert.example_tie_payoff"
+    "TrustingExpert.worst_loss_bounds"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -48,7 +48,8 @@ sources:
     relationship: "formalizes"
     note: >-
       The earlier version, 25 November 2026, with other numbers and with some results that the preprint
-      leaves out. Those are formalized too and are marked "Draft 6 only".
+      leaves out. Those are proved in the library module TrustingExpert.Draft6 and are marked "Draft
+      6 only". Challenge.lean does not state them, so the comparator does not check their statements.
     author_endorsement: "participated"
   - title: "Deference Done Better"
     authors:
@@ -104,16 +105,18 @@ sources:
 status:
   scope: >-
     Formalized with full proofs: all ten numbered statements of the preprint (Propositions, Theorems, Lemma
-    and Corollary 1 to 10) with every clause, both examples about ties, the example of trust without marginal
-    Value for two options, the sufficiency of |R| + 1 options and the bounds on L_k. Also formalized: the
-    results of draft 6 that the preprint leaves out. Not formalized: the variant with positive probabilities
-    for every small enough weight (only the weight 1/100 is); the remark on the interval [0.49, 0.51] after
-    the first example about ties; the geometric description of the counterexample by regions of the triangle;
-    the remark that the exact two-action condition of Zhao et al. implies calibration; the comparisons with
-    other work; and the results of others that are only cited. From draft 6: the remark that every convex
-    function of one quantity is a limit of sums of hinges and affine functions, the order k^2/eps^2 of the
-    number of options in the lower bound, and the numerical checks. No proof uses any of these. Open and not
-    claimed: the exact value of L_k and whether it depends on k.
+    and Corollary 1 to 10) with every clause, both examples about ties, the example of trust without
+    marginal Value for two options, the sufficiency of |R| + 1 options and the bounds on L_k. These are the
+    23 theorems of Challenge.lean. Also proved, in the library module TrustingExpert.Draft6 and outside what
+    the comparator checks: 13 results of draft 6 that the preprint leaves out. Not formalized: the variant
+    with positive probabilities for every small enough weight (only the weight 1/100 is); the remark on the
+    interval [0.49, 0.51] after the first example about ties; the geometric description of the
+    counterexample by regions of the triangle; the remark that the exact two-action condition of Zhao et al.
+    implies calibration; the comparisons with other work; and the results of others that are only cited.
+    From draft 6: the remark that every convex function of one quantity is a limit of sums of hinges and
+    affine functions, the order k^2/eps^2 of the number of options in the lower bound, and the numerical
+    checks. No proof uses any of these. Open and not claimed: the exact value of L_k and whether it depends
+    on k.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -148,15 +151,16 @@ fidelity:
     marginal is given in two forms, as a function on worlds (cellCred) and as a function on answers (marg).
     Recommendations are required at every world, also at worlds of probability zero. In V_k all options are
     counted, the fixed option included. Safety for strategies that respect beliefs is a separate notion
-    (ValueQKBeliefs). A question with three cells is a map to a type with three elements, which in Theorem 10
-    need not all occur. An instance of Total Trust counts only if its condition has positive
-    probability. Lambert's function is defined for y >= 0 as a supremum, and a separate theorem states
-    that it is the only w >= 0 with w e^w = y. The set of losses ranges over finite types in the lowest
-    universe, which is no restriction. In Theorem 7 the numbers nu and lambda are functions on all points,
-    with conditions only at the expert's opinions. In Proposition 4 of draft 6 the limit may be along any filter. In
-    the comparison of calibrated sources the two sources are given by finitely many opinions with weights,
-    and the assumption that they have the same average is not needed. The Lean proofs of some results
-    differ from those of the paper. No other divergences are known.
+    (ValueQKBeliefs). A question with three cells is a map to a type with three elements, which in Theorem
+    10 need not all occur. An instance of Total Trust counts only if its condition has positive probability.
+    Lambert's function is defined for y >= 0 as a supremum, and a separate theorem states that it is the
+    only w >= 0 with w e^w = y. The set of losses ranges over finite types in the lowest universe, which is
+    no restriction. In Theorem 7 the numbers nu and lambda are functions on all points, with conditions only
+    at the expert's opinions. In two results of draft 6, which are in the library and not in Challenge.lean:
+    in Proposition 4 the limit may be along any filter, and in the comparison of calibrated sources the two
+    sources are given by finitely many opinions with weights, and the assumption that they have the same
+    average is not needed. The Lean proofs of some results differ from those of the paper. No other
+    divergences are known.
 
 review:
   status: "agent-reviewed"
@@ -272,57 +276,69 @@ alignment:
       note: "L_k is worstLoss 3 k, the supremum of the set losses 3 k; the statement includes that it is the least upper bound."
     - source: "Draft 6 only: Section 2, Vm(Q) => Vs(Q)"
       lean: "TrustingExpert.value_chain"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Section 6, Remark"
       lean: "TrustingExpert.strict_value_trust"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Section 3, the introspective variant"
       lean: "TrustingExpert.introspective_variant"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Proposition 4"
       lean: "TrustingExpert.proposition_hinge"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Section 4, proper measures of accuracy"
       lean: "TrustingExpert.proper_iff_slopes"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Proposition 5"
       lean: "TrustingExpert.proposition_acc"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Theorem 7 and Appendix, N cells"
       lean: "TrustingExpert.theorem_half_cells"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Section 5, a calibrated expert"
       lean: "TrustingExpert.calibrated_value"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Section 5, two calibrated sources"
       lean: "TrustingExpert.calibrated_sources"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
-      note: "The paper bounds the loss by h = O(k^(-1/2)). Here the constant is 8, for a comparison in problems with exactly k options, which may be repeated."
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement. The paper bounds the loss by h = O(k^(-1/2)). Here the constant is 8, for a comparison in problems with exactly k options, which may be repeated."
     - source: "Draft 6 only: Example 10"
       lean: "TrustingExpert.example_left"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Section 6, an expert certain of their opinion"
       lean: "TrustingExpert.certain_expert"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Section 7, the condition as a process"
       lean: "TrustingExpert.flow_process"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
     - source: "Draft 6 only: Example 16"
       lean: "TrustingExpert.example_tie_payoff"
-      module: "Solution"
+      module: "TrustingExpert.Draft6"
       status: "proved"
+      note: "Proved in the library. Not stated in Challenge.lean, so the comparator does not check this statement."
 
 acknowledgements: >-
   The project uses Lean 4 and Mathlib. The layout and the check scripts come from the Palomar template.

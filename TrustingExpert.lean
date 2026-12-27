@@ -29,3 +29,4 @@ public import TrustingExpert.TowerPoints
 public import TrustingExpert.Tower
 public import TrustingExpert.TowerCells
 public import TrustingExpert.Variants
+public import TrustingExpert.Draft6

@@ -14,7 +14,7 @@ repairs this, gives conditions that do suffice, and shows where the conjecture i
 
 ## What is proved
 
-`Challenge.lean` states thirty-six theorems. `Solution.lean` proves them. All names are in the namespace
+`Challenge.lean` states twenty-three theorems. `Solution.lean` proves them. All names are in the namespace
 `TrustingExpert`. A question is a map `q` from worlds to answers, and its cells are the sets of worlds with
 the same answer. *Marginal Value* is Value for strategies that depend only on the expert's opinion about the
 question. Numbers are those of the version of the paper that is in preparation as a preprint.
@@ -49,7 +49,9 @@ Theorems 8 and 9 are proved for any number `N ≥ 3` of cells.
 
 ### Only in draft 6
 
-These results are in the earlier version of the paper and not in the preprint. Numbers are those of draft 6.
+These thirteen results are in the earlier version of the paper and not in the preprint. They are proved in the
+library, in `TrustingExpert/Draft6.lean`. `Challenge.lean` does not state them, so the comparator does not
+check these statements. Lean checks their proofs in the ordinary build. Numbers are those of draft 6.
 
 | In draft 6 | Declaration | Statement |
 | --- | --- | --- |
@@ -117,6 +119,7 @@ What is due to others:
 | `TowerPoints.lean`, `Tower.lean`, `TowerCells.lean` | From `k` options to `k + 1` | Theorem 8 |
 | `HalfLoss.lean`, `Bounded.lean`, `Cells.lean`, `Loss.lean` | The bounds on the loss, more cells | Theorems 9 and 10 |
 | `Hinge.lean`, `Accuracy.lean`, `Net.lean` | Hinges, proper measures of accuracy, calibrated sources | Only in draft 6 |
+| `Draft6.lean` | The thirteen theorems that are only in draft 6 | Only in draft 6 |
 
 ## How it was made
 
@@ -128,7 +131,7 @@ files, and wrote the text of draft 6. The text of the preprint was also written 
 no peer review, and no independent review of this formalization by a person.**
 
 The proofs contain no `sorry` and no `native_decide`. They use only Lean's three standard axioms: `propext`,
-`Classical.choice` and `Quot.sound`. The thirty-six `sorry`s in `Challenge.lean` are deliberate: that file
+`Classical.choice` and `Quot.sound`. The twenty-three `sorry`s in `Challenge.lean` are deliberate: that file
 only states the theorems.
 
 ## Checking it
