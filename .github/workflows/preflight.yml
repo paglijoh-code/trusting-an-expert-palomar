@@ -1,0 +1,18 @@
+# Runs Palomar's own complete mechanical check on one pinned commit of main.
+name: Palomar preflight
+on:
+  push:
+    branches: [preflight]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: paglijoh-code/trusting-an-expert-palomar
+      commit: 8492c552265fd0705508c0b24774ed092c1c8603
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
