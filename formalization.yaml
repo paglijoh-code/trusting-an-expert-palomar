@@ -1,0 +1,328 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Trusting an expert about a question"
+  description: >-
+    You totally trust an expert if, given that the expert's estimate of a quantity is at least t, your own
+    estimate of it is at least t. You value the expert if in every decision problem you expect following the
+    expert's recommendation to be at least as good as any one of the options. Dorst, Levinstein, Salow,
+    Husic and Fitelson (2021) proved the two equivalent and conjectured that they remain equivalent when
+    both are restricted to what turns on a given question. This project proves that the direction from
+    trust to value is false: there is a counterexample with four worlds and a question with three answers,
+    which does not depend on how ties are broken. For every k >= 1 there are also experts who pass every
+    problem with at most k options and fail one with k + 1. For k >= 2 the greatest loss from following an
+    expert who passes at k, in problems with payoffs between 0 and 1, is between 1/2 and 2W(1/2) < 0.7035,
+    where W is Lambert's function. Trust about the question together with the expert's opinion about it suffices.
+    The necessary and sufficient condition of Morris and Shin (1997) and the equivalence theorem of Dorst
+    et al. are proved as well, and for questions with two answers the conjecture is confirmed for
+    strategies that depend only on the expert's opinion about the question. Everything is finite. The
+    paper is a preprint in preparation and has not been peer reviewed. Paper, proofs and Lean files were made with AI
+    tools, in a project directed by the author.
+  authors:
+    - "Johnny Paglino"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Johnny Paglino"
+
+classification:
+  arxiv: ["math.PR", "econ.TH"]
+  msc2020: ["91B06", "62C05", "60A05"]
+
+sources:
+  - title: "Trusting an Expert about a Question"
+    authors:
+      - "Johnny Paglino"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Preprint in preparation, December 2026, not yet posted and not peer reviewed. The numbers of the
+      statements are those of this version. All ten numbered statements are formalized. The author's ORCID is
+      0009-0004-6768-9612. The author of the paper is also the author of this formalization.
+    author_endorsement: "participated"
+  - title: "Trusting an Expert about a Question, draft 6"
+    authors:
+      - "Johnny Paglino"
+    type: "paper"
+    location: "https://johnnypaglino.com/papers/trusting-an-expert-draft-6.pdf"
+    relationship: "formalizes"
+    note: >-
+      The earlier version, 25 November 2026, with other numbers and with some results that the preprint
+      leaves out. Those are formalized too and are marked "Draft 6 only".
+    author_endorsement: "participated"
+  - title: "Deference Done Better"
+    authors:
+      - "Kevin Dorst"
+      - "Benjamin A. Levinstein"
+      - "Bernhard Salow"
+      - "Brooke E. Husic"
+      - "Branden Fitelson"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Philosophical Perspectives 35 (2021), 99-150. Source of the definitions of Total Trust and Value, of
+      their versions for a question, and of the conjecture that is refuted here. Only Theorem 2.2 is
+      formalized, with a different proof from Total Trust to Value. Theorem 3.2 is not formalized.
+    author_endorsement: "not-contacted"
+  - title: "The Rationality and Efficacy of Decisions under Uncertainty and the Value of an Experiment"
+    authors:
+      - "Stephen Morris"
+      - "Hyun Song Shin"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Economic Theory 9 (1997), 309-324. Only Theorem 3.1 is formalized, in the setting of an expert and a question."
+    author_endorsement: "not-contacted"
+  - title: "U-Calibration: Forecasting for an Unknown Agent"
+    authors:
+      - "Bobby Kleinberg"
+      - "Renato Paes Leme"
+      - "Jon Schneider"
+      - "Yifeng Teng"
+    id: "arXiv:2307.00168"
+    type: "paper"
+    relationship: "background"
+    note: "Theorem 8 is, apart from ties, the case of two cells in Theorem 3 of the paper."
+  - title: "The Extremal Convex Functions"
+    authors:
+      - "Søren Johansen"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Mathematica Scandinavica 34 (1974), 61-68. The construction for Theorem 8 of the paper uses the
+      rigidity of adjacent affine pieces that is familiar from this work. Its results are not formalized.
+  - title: "The Blackwell relation defines no lattice"
+    authors:
+      - "Nils Bertschinger"
+      - "Johannes Rauh"
+    id: "arXiv:1401.3146"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Has the gap between two actions and many for the comparison of two experiments with three states. The
+      comparison with a fixed option in Theorem 8 is a different one.
+
+status:
+  scope: >-
+    Formalized with full proofs: all ten numbered statements of the preprint (Propositions, Theorems, Lemma
+    and Corollary 1 to 10) with every clause, both examples about ties, the example of trust without marginal
+    Value for two options, the sufficiency of |R| + 1 options and the bounds on L_k. Also formalized: the
+    results of draft 6 that the preprint leaves out. Not formalized: the variant with positive probabilities
+    for every small enough weight (only the weight 1/100 is); the remark on the interval [0.49, 0.51] after
+    the first example about ties; the geometric description of the counterexample by regions of the triangle;
+    the remark that the exact two-action condition of Zhao et al. implies calibration; the comparisons with
+    other work; and the results of others that are only cited. From draft 6: the remark that every convex
+    function of one quantity is a limit of sums of hinges and affine functions, the order k^2/eps^2 of the
+    number of options in the lower bound, and the numerical checks. No proof uses any of these. Open and not
+    claimed: the exact value of L_k and whether it depends on k.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents wrote the Lean files from the written proofs and checked them one at a time with Lean
+        4.36.0 and Mathlib v4.36.0.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "one local computer for the Lean checks"
+      prompting_notes: >-
+        The agents were asked to formalize every numbered statement of the paper and the mathematical
+        claims of its text as they are stated, without sorry, native_decide or added axioms, and to declare
+        openly what is not covered.
+  spend_usd: "subscription-based"
+  notes: >-
+    In a project directed by the author, Claude (Anthropic) found the counterexample, the sufficient
+    condition, Theorem 8 and Theorem 9, wrote the proofs, the Lean files and this
+    metadata, and wrote the text of draft 6. The text of the preprint was also written mainly by AI tools. Gemini
+    (Google) found and proved the upper bound (Theorem 10) and refereed drafts of the paper.
+
+fidelity:
+  divergences: >-
+    A question is given by a map from worlds to answers, and its cells are the sets of worlds with the same
+    answer; answers without a world are allowed except where the map is required to be surjective. The
+    marginal is given in two forms, as a function on worlds (cellCred) and as a function on answers (marg).
+    Recommendations are required at every world, also at worlds of probability zero. In V_k all options are
+    counted, the fixed option included. Safety for strategies that respect beliefs is a separate notion
+    (ValueQKBeliefs). A question with three cells is a map to a type with three elements, which in Theorem 10
+    need not all occur. An instance of Total Trust counts only if its condition has positive
+    probability. Lambert's function is defined for y >= 0 as a supremum, and a separate theorem states
+    that it is the only w >= 0 with w e^w = y. The set of losses ranges over finite types in the lowest
+    universe, which is no restriction. In Theorem 7 the numbers nu and lambda are functions on all points,
+    with conditions only at the expert's opinions. In Proposition 4 of draft 6 the limit may be along any filter. In
+    the comparison of calibrated sources the two sources are given by finitely many opinions with weights,
+    and the assumption that they have the same average is not needed. The Lean proofs of some results
+    differ from those of the paper. No other divergences are known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic), a separate session"
+  notes: >-
+    A separate AI session compared the statements of Challenge.lean and the README with the paper, and found
+    no difference beyond those that are declared. It did not compile the project and did not read the Lean
+    proofs line by line. No person has checked the proofs line by line, and there has been no peer review.
+
+alignment:
+  namespace: "TrustingExpert"
+  statements:
+    - source: "Proposition 1 (binary), the implications"
+      lean: "TrustingExpert.proposition_binary"
+      module: "Solution"
+      status: "proved"
+    - source: "Proposition 1 (binary), the converse for two options"
+      lean: "TrustingExpert.proposition_binary_converse"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2 (counter)"
+      lean: "TrustingExpert.theorem_counter"
+      module: "Solution"
+      status: "proved"
+      note: "V_2(Q) is stated twice: as in the paper, and for every recommended strategy, however it breaks ties."
+    - source: "Theorem 2 (counter), three distinct expected values"
+      lean: "TrustingExpert.theorem_counter_distinct"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 2, positive probabilities"
+      lean: "TrustingExpert.counter_positive"
+      module: "Solution"
+      status: "proved"
+      note: "The paper says this for every small enough weight alpha. Only alpha = 1/100 is formalized."
+    - source: "Theorem 3 (line)"
+      lean: "TrustingExpert.theorem_line"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 (line), at most two cells"
+      lean: "TrustingExpert.theorem_line_two_cells"
+      module: "Solution"
+      status: "proved"
+    - source: "Lemma 4 (meas)"
+      lean: "TrustingExpert.lemma_meas"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5 (joint)"
+      lean: "TrustingExpert.theorem_joint"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5 (joint), the partition into singletons"
+      lean: "TrustingExpert.theorem_joint_singletons"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5 (joint), last sentence (Dorst et al., Theorem 2.2)"
+      lean: "TrustingExpert.theorem_global"
+      module: "Solution"
+      status: "proved"
+      note: "A known theorem of Dorst et al. The proof from Total Trust to Value is different from theirs."
+    - source: "Section 3, first example about ties"
+      lean: "TrustingExpert.example_tie"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 3, second example about ties"
+      lean: "TrustingExpert.example_tie_two"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary 6 (minimal)"
+      lean: "TrustingExpert.corollary_min"
+      module: "Solution"
+      status: "proved"
+      note: "Also: the opinions do not lie on a line."
+    - source: "Theorem 7 (flow; Morris and Shin 1997, Theorem 3.1)"
+      lean: "TrustingExpert.theorem_flow"
+      module: "Solution"
+      status: "proved"
+      note: "A known theorem. The proof is by linear duality, as in the source."
+    - source: "Section 4, V_(|R|+1)(Q) => M(Q)"
+      lean: "TrustingExpert.enough_options"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 4, T(Q) without V_2(Q)"
+      lean: "TrustingExpert.trust_not_two"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 8 (next), with any number N >= 3 of cells"
+      lean: "TrustingExpert.theorem_next"
+      module: "Solution"
+      status: "proved"
+      note: "The paper has three cells. The proof for k >= 2 differs from the one in the paper."
+    - source: "Theorem 9 (half), with any number N >= 3 of cells"
+      lean: "TrustingExpert.theorem_half"
+      module: "Solution"
+      status: "proved"
+      note: "The paper has three cells."
+    - source: "Theorem 10 (upper)"
+      lean: "TrustingExpert.theorem_upper"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 7, Theorem 10 from T(Q) alone"
+      lean: "TrustingExpert.upper_of_trust"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 7, Lambert's function"
+      lean: "TrustingExpert.lambertW_eq"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 7, 1/2 <= L_k <= 2W(1/2) < 0.7035"
+      lean: "TrustingExpert.worst_loss_bounds"
+      module: "Solution"
+      status: "proved"
+      note: "L_k is worstLoss 3 k, the supremum of the set losses 3 k; the statement includes that it is the least upper bound."
+    - source: "Draft 6 only: Section 2, Vm(Q) => Vs(Q)"
+      lean: "TrustingExpert.value_chain"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Section 6, Remark"
+      lean: "TrustingExpert.strict_value_trust"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Section 3, the introspective variant"
+      lean: "TrustingExpert.introspective_variant"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Proposition 4"
+      lean: "TrustingExpert.proposition_hinge"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Section 4, proper measures of accuracy"
+      lean: "TrustingExpert.proper_iff_slopes"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Proposition 5"
+      lean: "TrustingExpert.proposition_acc"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Theorem 7 and Appendix, N cells"
+      lean: "TrustingExpert.theorem_half_cells"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Section 5, a calibrated expert"
+      lean: "TrustingExpert.calibrated_value"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Section 5, two calibrated sources"
+      lean: "TrustingExpert.calibrated_sources"
+      module: "Solution"
+      status: "proved"
+      note: "The paper bounds the loss by h = O(k^(-1/2)). Here the constant is 8, for a comparison in problems with exactly k options, which may be repeated."
+    - source: "Draft 6 only: Example 10"
+      lean: "TrustingExpert.example_left"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Section 6, an expert certain of their opinion"
+      lean: "TrustingExpert.certain_expert"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Section 7, the condition as a process"
+      lean: "TrustingExpert.flow_process"
+      module: "Solution"
+      status: "proved"
+    - source: "Draft 6 only: Example 16"
+      lean: "TrustingExpert.example_tie_payoff"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  The project uses Lean 4 and Mathlib. The layout and the check scripts come from the Palomar template.
