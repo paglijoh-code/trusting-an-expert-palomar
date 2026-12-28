@@ -17,7 +17,7 @@ project:
     The necessary and sufficient condition of Morris and Shin (1997) and the equivalence theorem of Dorst
     et al. are proved as well, and for questions with two answers the conjecture is confirmed for
     strategies that depend only on the expert's opinion about the question. Everything is finite. The
-    paper is a preprint in preparation and has not been peer reviewed. Paper, proofs and Lean files were made with AI
+    paper is a preprint (hexagon:2612.09753) and has not been peer reviewed. Paper, proofs and Lean files were made with AI
     tools, in a project directed by the author.
   authors:
     - "Johnny Paglino"
@@ -33,11 +33,13 @@ sources:
   - title: "Trusting an Expert about a Question"
     authors:
       - "Johnny Paglino"
+    id: "hexagon:2612.09753"
     type: "paper"
+    location: "https://hexagonmath.org/abs/2612.09753"
     relationship: "formalizes"
     note: >-
-      Preprint in preparation, December 2026, not yet posted and not peer reviewed. The numbers of the
-      statements are those of this version. All ten numbered statements are formalized. The author's ORCID is
+      Preprint, published on Hexagon on 28 December 2026, not peer reviewed. The numbers of the
+      statements are those of version 1. All ten numbered statements are formalized. The author's ORCID is
       0009-0004-6768-9612. The author of the paper is also the author of this formalization.
     author_endorsement: "participated"
   - title: "Trusting an Expert about a Question, draft 6"

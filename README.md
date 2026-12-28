@@ -17,7 +17,7 @@ repairs this, gives conditions that do suffice, and shows where the conjecture i
 `Challenge.lean` states twenty-three theorems. `Solution.lean` proves them. All names are in the namespace
 `TrustingExpert`. A question is a map `q` from worlds to answers, and its cells are the sets of worlds with
 the same answer. *Marginal Value* is Value for strategies that depend only on the expert's opinion about the
-question. Numbers are those of the version of the paper that is in preparation as a preprint.
+question. Numbers are those of the paper (hexagon:2612.09753).
 
 ### The ten numbered results
 
@@ -82,8 +82,8 @@ check these statements. Lean checks their proofs in the ordinary build. Numbers 
 
 ## The source
 
-Johnny Paglino, *Trusting an Expert about a Question*, preprint in preparation, December 2026, not yet
-posted. **It has not been peer reviewed.** The earlier version is
+Johnny Paglino, *Trusting an Expert about a Question*, preprint, December 2026,
+[hexagon:2612.09753](https://hexagonmath.org/abs/2612.09753). **It has not been peer reviewed.** The earlier version is
 [draft 6](https://johnnypaglino.com/papers/trusting-an-expert-draft-6.pdf), 25 November 2026, which has other
 numbers. The paper says which parts of the literature its search did not cover.
 

@@ -27,7 +27,7 @@ given question. This file states that the conjecture fails for questions with th
 
 Everything is finite. A question is given by the map `q` from worlds to answers, and its cells are the
 sets of worlds with the same answer. The numbers of the theorems, and the short names in brackets, are those
-of the version of the paper that is in preparation as a preprint. `theorem_flow` is a theorem of Morris and
+of the paper (hexagon:2612.09753). `theorem_flow` is a theorem of Morris and
 Shin (1997), and `theorem_global` is the theorem of Dorst et al.
 -/
 
