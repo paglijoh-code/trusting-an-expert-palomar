@@ -10,7 +10,7 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: paglijoh-code/trusting-an-expert-palomar
-      commit: 2e7b77805b3fdd5cf1ef4ee26a4a7ccca439d30e
+      commit: 8b7fb39cc3aa37fae53f142e4724621d928abc54
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
       request_id: preflight001
       mode: full
